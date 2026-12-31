@@ -2,7 +2,16 @@ const Application = require('../models/Application');
 
 const getStats = async (req, res, next) => {
   try {
-    const applications = await Application.find({ userId: req.user._id }).select('status');
+    const applications = await Application.find({ userId: req.user._id }).select('status deadline interviewDate');
+    const now = new Date();
+    const nextWeek = new Date(now);
+    nextWeek.setDate(nextWeek.getDate() + 7);
+    const deadlineSoon = applications.filter((item) =>
+      item.deadline && new Date(item.deadline) >= now && new Date(item.deadline) <= nextWeek
+    ).length;
+    const interviewsScheduled = applications.filter((item) => item.interviewDate && new Date(item.interviewDate) >= now).length;
+    const offers = applications.filter((item) => item.status === 'Selected').length;
+    const conversionRate = applications.length ? Math.round((offers / applications.length) * 100) : 0;
     const counts = Object.fromEntries(applications.map((item) => [item.status, (applications.filter((row) => row.status === item.status).length)]));
     const statusDistribution = {
       Applied: counts.Applied || 0,
@@ -22,6 +31,9 @@ const getStats = async (req, res, next) => {
         interviews: statusDistribution['Interview Scheduled'],
         offers: statusDistribution.Selected,
         rejected: statusDistribution.Rejected,
+        deadlineSoon,
+        interviewsScheduled,
+        offerConversion: conversionRate,
         statusDistribution,
       },
     });

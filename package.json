@@ -1,0 +1,15 @@
+{
+  "name": "applytrack",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n db,api,web -c yellow,cyan,magenta \"npm --prefix server run dev:db\" \"npm --prefix server run dev\" \"npm --prefix client run dev -- --host localhost\"",
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "test": "npm --prefix server test && npm --prefix client test",
+    "build": "npm --prefix client run build",
+    "e2e": "npm --prefix client run test:e2e"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

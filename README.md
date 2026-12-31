@@ -1,5 +1,11 @@
 # ApplyTrack - Smart Job & Internship Application Tracker
 
+## Local Project Location
+
+The completed project is stored on the Windows Desktop at:
+
+`C:\Users\hp\OneDrive\Desktop\ApplyTrack`
+
 ApplyTrack is a full-stack MERN application for students and job seekers to manage job applications, interview schedules, status progress and application analytics.
 
 ## Problem Statement
@@ -13,6 +19,9 @@ Students commonly apply to many companies while tracking dates and interview det
 - Application creation, editing, details and confirmed deletion
 - Search, status/job type/work mode filters, sorting and pagination
 - Dashboard totals and real MongoDB status/monthly analytics
+- Premium dashboard with deadline alerts, active pipeline and offer conversion
+- Interview preparation center with upcoming/completed tabs
+- Interview notes with visual save feedback
 - Upcoming and completed interview views
 - Interview date and notes updates
 - Responsive SaaS-style React interface
@@ -265,6 +274,8 @@ Actual running screenshots should be placed in `client/screenshots/`:
 Verified screenshot captured:
 
 ![ApplyTrack landing page](client/screenshots/landing-page.png)
+
+Premium dashboard and interview center screenshots are available in `client/screenshots/`.
 
 Capture screenshots only after MongoDB and both servers are running.
 
