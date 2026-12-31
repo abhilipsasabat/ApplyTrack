@@ -6,7 +6,7 @@ ApplyTrack is a full-stack MERN application that helps students and job seekers 
 
 > **Project folder:** `C:\Users\hp\OneDrive\Desktop\ApplyTrack`
 > **Local demo:** [http://localhost:5173](http://localhost:5173) (available only while the local services are running)
-> **Public repository:** [github.com/abhilipsasabat/ApplyTrack](https://github.com/abhilipsasabat/ApplyTrack)
+> **Public repository:** [github.com/abhilipsasabat/ApplyTrack](https://github.com/abhilipsasabat/ApplyTrack) (created; source push awaits GitHub authentication on the development computer)
 > **Hosted demo:** Not deployed. The local demo URL only works while the development services are running on the developer's computer.
 
 ## Screenshots
@@ -202,12 +202,12 @@ For each activity, preserve the Code0 prompt and actual response, state what you
 
 ## Repository and demonstration links
 
-- **Public GitHub repository:** [https://github.com/abhilipsasabat/ApplyTrack](https://github.com/abhilipsasabat/ApplyTrack)
+- **Public GitHub repository:** [https://github.com/abhilipsasabat/ApplyTrack](https://github.com/abhilipsasabat/ApplyTrack) (repository created; source push is pending Git authentication)
 - **Hosted demonstration:** Not deployed; the localhost URL works only on the development computer while services are running.
 - **Local demonstration:** [http://localhost:5173](http://localhost:5173)
 - **Screenshots:** available in [`client/screenshots`](client/screenshots/).
 
-The source repository is public. A hosted demo is a separate deployment and is not available yet.
+The empty repository is public; the local source has not yet been pushed because GitHub rejected the saved command-line credential. A hosted demo is a separate deployment and is not available yet.
 
 ## Current limitations and next steps
 
