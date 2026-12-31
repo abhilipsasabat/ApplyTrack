@@ -1,313 +1,217 @@
-# ApplyTrack - Smart Job & Internship Application Tracker
+# ApplyTrack
 
-## Local Project Location
+**Smart Job & Internship Application Tracker**
 
-The completed project is stored on the Windows Desktop at:
+ApplyTrack is a full-stack MERN application that helps students and job seekers organize applications, interview schedules, deadlines, notes, and job-search analytics in one workspace.
 
-`C:\Users\hp\OneDrive\Desktop\ApplyTrack`
+> **Project folder:** `C:\Users\hp\OneDrive\Desktop\ApplyTrack`
+> **Local demo:** [http://localhost:5173](http://localhost:5173) (available only while the local services are running)
+> **Public repository:** [github.com/abhilipsasabat/ApplyTrack](https://github.com/abhilipsasabat/ApplyTrack)
+> **Hosted demo:** Not deployed. The local demo URL only works while the development services are running on the developer's computer.
 
-ApplyTrack is a full-stack MERN application for students and job seekers to manage job applications, interview schedules, status progress and application analytics.
+## Screenshots
 
-## Problem Statement
+Screenshots below were captured from the running application.
 
-Students commonly apply to many companies while tracking dates and interview details in spreadsheets or personal notes. ApplyTrack provides one authenticated workspace for application CRUD, search, filtering, interview tracking and dashboard analytics.
+### Dashboard
+
+![ApplyTrack dashboard](client/screenshots/dashboard-premium.png)
+
+### Interview Center
+
+![ApplyTrack Interview Center](client/screenshots/interviews-premium.png)
+
+### Application list
+
+![ApplyTrack applications](client/screenshots/applications.png)
+
+### Landing page
+
+![ApplyTrack landing page](client/screenshots/landing-page.png)
 
 ## Features
 
-- Secure JWT cookie authentication with bcrypt password hashing
-- User-specific application records
-- Application creation, editing, details and confirmed deletion
-- Search, status/job type/work mode filters, sorting and pagination
-- Dashboard totals and real MongoDB status/monthly analytics
-- Premium dashboard with deadline alerts, active pipeline and offer conversion
-- Interview preparation center with upcoming/completed tabs
-- Interview notes with visual save feedback
-- Upcoming and completed interview views
-- Interview date and notes updates
-- Responsive SaaS-style React interface
-- Centralized API validation and error handling
-- Backend and frontend automated tests
+- **Authentication:** registration, login, logout, hashed passwords, and JWT in an HTTP-only cookie.
+- **Personal application tracker:** create, view, edit, and delete application records.
+- **Search and organization:** server-side company/role search, status/job type/work mode filters, sorting, and pagination.
+- **Dashboard:** live MongoDB-backed application counts, status chart, monthly activity, recent applications, upcoming interview highlight, deadline indicators, and offer conversion metric.
+- **Interview Center:** upcoming and completed interviews, scheduled date/time, and editable interview preparation notes.
+- **Analytics:** status distribution and monthly application chart.
+- **Responsive interface:** landing, authentication, dashboard, application, interview, analytics, profile, and not-found pages.
+- **Validation and access control:** validated form/API data and per-user authorization for application records.
 
-## Technology Stack
+## Technologies
 
-### Frontend
-
-- React 19
-- Vite
-- React Router DOM
-- Tailwind CSS
-- Recharts
-- React Hook Form
-- Axios
-- Vitest and React Testing Library
-
-### Backend
-
-- Node.js
-- Express
-- MongoDB
-- Mongoose
-- JWT
-- bcryptjs
-- express-validator
-- cookie-parser
-- Helmet
-- Express Rate Limit
-- Jest, Supertest and MongoDB Memory Server
+| Area | Technologies |
+|---|---|
+| Frontend | React, Vite, React Router, Tailwind CSS, Recharts, React Hook Form, Axios |
+| Backend | Node.js, Express, Mongoose, MongoDB, JWT, bcryptjs, express-validator |
+| Security | HTTP-only cookies, Helmet, CORS, authentication rate limiting |
+| Tests | Jest, Supertest, MongoDB Memory Server, Vitest, React Testing Library, Playwright |
 
 ## Architecture
 
 ```text
-React SPA
-  -> Axios service
-  -> Express protected routes
-  -> Controllers
-  -> Mongoose models
-  -> MongoDB
+React pages/components
+        │
+        ▼
+Axios API services ── HTTP-only auth cookie
+        │
+        ▼
+Express routes → validation/auth middleware → controllers
+        │
+        ▼
+Mongoose models → MongoDB
 ```
 
-Authentication is stored in an HTTP-only cookie. Backend controllers always scope private application operations to `req.user._id`.
+Private API endpoints authenticate the user, and application queries are scoped to that user. The backend is organized into routes, controllers, models, middleware, validators, and database configuration.
 
-## Folder Structure
+## Project structure
 
 ```text
-applytrack/
+ApplyTrack/
 ├── client/
+│   ├── public/
+│   ├── screenshots/
 │   ├── src/
-│   │   ├── components/
-│   │   ├── context/
-│   │   ├── hooks/
-│   │   ├── layouts/
-│   │   ├── pages/
-│   │   ├── services/
-│   │   └── tests/
+│   │   ├── components/     # Shared interface elements and forms
+│   │   ├── context/        # Authentication provider
+│   │   ├── hooks/          # Shared React hooks
+│   │   ├── layouts/        # Authenticated application shell
+│   │   ├── pages/          # Route-level screens
+│   │   ├── services/       # Axios API service functions
+│   │   └── tests/          # Vitest and Testing Library tests
+│   ├── tests/e2e/          # Playwright user journey
 │   ├── .env.example
 │   └── package.json
 ├── server/
-│   ├── config/
-│   ├── controllers/
-│   ├── middleware/
-│   ├── models/
-│   ├── routes/
-│   ├── tests/
+│   ├── config/             # MongoDB connection
+│   ├── controllers/        # Request/business logic
+│   ├── middleware/         # Auth, request validation, errors
+│   ├── models/             # User and Application schemas
+│   ├── routes/             # REST endpoint definitions
+│   ├── scripts/            # Local development database
+│   ├── tests/              # Jest/Supertest tests
 │   ├── validators/
-│   ├── app.js
-│   ├── server.js
 │   ├── .env.example
 │   └── package.json
 ├── .gitignore
+├── package.json            # Root development/test/build commands
 └── README.md
 ```
 
-## Database Schema
+## Setup
 
-### User
+Requirements: Node.js 20+ and npm. The local development database script uses MongoDB Memory Server and may download a MongoDB binary on its first run.
 
-| Field | Type | Requirements |
-|---|---|---|
-| name | String | required |
-| email | String | required, lowercase, unique |
-| password | String | required, hashed, minimum 8 characters |
-| createdAt | Date | automatic |
-| updatedAt | Date | automatic |
-
-### Application
-
-| Field | Type | Requirements |
-|---|---|---|
-| userId | ObjectId | required, references User |
-| companyName | String | required |
-| jobRole | String | required |
-| description | String | optional |
-| jobType | Enum | Internship, Full-time, Part-time |
-| location | String | optional |
-| workMode | Enum | Remote, Hybrid, On-site |
-| applicationDate | Date | defaults to current date |
-| deadline | Date | optional |
-| salary | String | optional |
-| status | Enum | Applied, Shortlisted, Interview Scheduled, Selected, Rejected, Withdrawn |
-| applicationUrl | String | optional |
-| interviewDate | Date | optional |
-| interviewNotes | String | optional |
-| notes | String | optional |
-
-Indexes include `userId`, `status`, `applicationDate`, and a compound `userId + applicationDate` index.
-
-## REST API
-
-### Authentication
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| POST | `/api/auth/register` | Register user |
-| POST | `/api/auth/login` | Login user |
-| POST | `/api/auth/logout` | Clear auth cookie |
-| GET | `/api/auth/me` | Get current user |
-
-### Applications
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| POST | `/api/applications` | Create application |
-| GET | `/api/applications` | Search, filter, sort and paginate applications |
-| GET | `/api/applications/:id` | Get one owned application |
-| PUT | `/api/applications/:id` | Update one owned application |
-| DELETE | `/api/applications/:id` | Delete one owned application |
-
-Application query parameters include `search`, `status`, `jobType`, `workMode`, `sort`, `page`, and `limit`.
-
-### Dashboard
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/api/dashboard/stats` | Status and summary totals |
-| GET | `/api/dashboard/monthly-activity` | Twelve-month application aggregation |
-| GET | `/api/dashboard/recent-applications` | Five most recent applications |
-
-### Interviews
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/api/interviews` | List upcoming and completed interviews |
-| PUT | `/api/interviews/:id` | Update interview details or notes |
-
-## Installation
+From PowerShell:
 
 ```powershell
-git clone <your-repository-url>
-cd applytrack
-cd client
+cd "$HOME\OneDrive\Desktop\ApplyTrack"
 npm install
-cd ..\server
-npm install
+npm --prefix server install
+npm --prefix client install
 ```
 
-MongoDB must be running locally or a MongoDB Atlas connection string must be supplied.
-
-## Environment Variables
-
-Copy `server/.env.example` to `server/.env`:
-
-```text
-PORT=5000
-MONGODB_URI=mongodb://127.0.0.1:27018/applytrack
-JWT_SECRET=replace_with_a_long_random_secret
-CLIENT_URL=http://localhost:5173
-NODE_ENV=development
-```
-
-Copy `client/.env.example` to `client/.env`:
-
-```text
-VITE_API_URL=http://localhost:5000/api
-```
-
-Never commit `.env` files.
-
-## Running the Application
-
-Terminal 1 - start local MongoDB:
+Create local environment files from the examples:
 
 ```powershell
-cd server
-npm run dev:db
+Copy-Item server\.env.example server\.env
+Copy-Item client\.env.example client\.env
 ```
 
-Terminal 2 - start the backend:
+The provided server example is configured for the local memory database on port `27018`. Set a private, long random `JWT_SECRET` in `server\.env` before using the app beyond local development. `.env` files are ignored by Git and must not be committed.
+
+## Run the application
+
+Start the local MongoDB process, API, and frontend together:
 
 ```powershell
-cd server
 npm run dev
 ```
 
-Terminal 3 - start the frontend:
+Open [http://localhost:5173](http://localhost:5173). The API health endpoint is [http://localhost:5000/api/health](http://localhost:5000/api/health).
+
+The local MongoDB Memory Server is for development/testing and is **ephemeral**: its data is not a durable production database and can be lost when stopped. For persistent use, configure `MONGODB_URI` to a MongoDB deployment you manage. In production, also configure the correct frontend origin and secure cookie settings.
+
+## Tests and build
+
+Run unit/API tests:
 
 ```powershell
-cd client
-npm run dev
-```
-
-Open `http://localhost:5173`.
-
-## Running Tests
-
-Backend:
-
-```powershell
-cd server
 npm test
 ```
 
-Frontend:
+Run the browser workflow while the local services are running:
 
 ```powershell
-cd client
-npm test
+npm run e2e
+```
+
+Build the frontend:
+
+```powershell
 npm run build
-npm run lint
-npm run test:e2e
 ```
 
-## Verified Test Results
+Individual checks are also available as `npm --prefix server test`, `npm --prefix client test`, `npm --prefix client run lint`, and `npm --prefix client run test:e2e`.
 
-At implementation time:
+## Verification record
 
-- Backend Jest/Supertest suite: 11 tests passed across authentication, application CRUD/authorization, dashboard and interviews.
-- Frontend Vitest suite: 4 tests passed across authentication and application form validation.
-- React production build: passed.
-- Frontend lint: passed with one non-blocking loading-effect warning.
+The following checks were executed during development:
 
-Run the commands above to verify in your own environment.
+- Backend: **11 tests passed** (Jest/Supertest).
+- Frontend: **4 tests passed** (Vitest/React Testing Library).
+- Browser workflow: **1 Playwright test passed**, covering registration, creating/searching an application, logout, and login.
+- Frontend production build: **passed**.
+- Frontend lint: **passed**.
 
-## Screenshots
+These are local development results, not a claim that a hosted service or GitHub Actions workflow has run.
 
-Actual running screenshots should be placed in `client/screenshots/`:
+## REST API overview
 
-- `landing-page.png`
-- `login-page.png`
-- `dashboard.png`
-- `applications.png`
-- `application-details.png`
-- `interviews.png`
-- `analytics.png`
+All endpoints are prefixed with `/api`.
 
-Verified screenshot captured:
+| Method | Endpoint | Purpose |
+|---|---|---|
+| `POST` | `/auth/register` | Register a user |
+| `POST` | `/auth/login` | Start a session |
+| `POST` | `/auth/logout` | Clear the session cookie |
+| `GET` | `/auth/me` | Get the current user |
+| `GET`, `POST` | `/applications` | Search/list or create applications |
+| `GET`, `PUT`, `DELETE` | `/applications/:id` | Read, update, or delete an owned application |
+| `GET` | `/dashboard/stats` | Application summary statistics |
+| `GET` | `/dashboard/monthly-activity` | Monthly application counts |
+| `GET` | `/dashboard/recent-applications` | Recent applications |
+| `GET` | `/interviews` | Upcoming and completed interviews |
+| `PUT` | `/interviews/:id` | Update interview details/notes |
 
-![ApplyTrack landing page](client/screenshots/landing-page.png)
+## AI-assisted development experience and Code0 disclosure
 
-Premium dashboard and interview center screenshots are available in `client/screenshots/`.
+**Transparency:** Code0 usage is required by the assessment, but Code0-generated suggestions or review results have not yet been captured for this project. The implementation and verification below were completed in a Copilot coding session and must not be misrepresented as Code0 work. The five rows identify the concrete Code0 activities to perform and document; fill in the prompt, actual response, independent review, and outcome after using the extension.
 
-Capture screenshots only after MongoDB and both servers are running.
+| Specific Code0 task to perform | Prompt to give Code0 | Independent verification to record | Actual Code0 suggestion and outcome |
+|---|---|---|---|
+| Review the project architecture | “Inspect this MERN project and explain the client/server architecture, request flow, and main risks. Do not change files.” | Compare its explanation with the actual routes, services, controllers, models, and environment setup. | Not yet run; record evidence after the Code0 session. |
+| Review React authentication and UX | “Review registration, login, protected routes, and error/loading states. Identify concrete problems and suggest focused fixes.” | Exercise registration/login/logout in the browser and run frontend tests. | Not yet run; record evidence after the Code0 session. |
+| Review Express/MongoDB APIs | “Review authentication and application API validation, ownership checks, and MongoDB persistence. Identify edge cases.” | Run backend tests and verify ownership, invalid input, and database behavior. | Not yet run; record evidence after the Code0 session. |
+| Debug a real integration issue | “Trace a reproducible frontend-to-API-to-MongoDB failure from the logs and propose the smallest root-cause fix.” | Reproduce before the fix, apply/review the change, then rerun the browser journey and tests. | Not yet run; record evidence after the Code0 session. |
+| Generate/review test coverage | “Suggest missing focused tests for the auth and application workflows; explain what each test proves.” | Inspect test quality and execute the backend, frontend, and Playwright suites. | Not yet run; record evidence after the Code0 session. |
 
-## Future Improvements
+For each activity, preserve the Code0 prompt and actual response, state what you independently checked, note any issue found or improvement made, and report the final result. Do not claim completion until the extension has actually been used and the activity is verified.
 
-- Email verification and password reset
-- Resume/document attachments
-- Push or email interview reminders
-- Advanced application tags and timeline history
-- CSV export
-- Team or mentor sharing
-- Playwright end-to-end CI workflow
+## Repository and demonstration links
 
-## Known Limitations
+- **Public GitHub repository:** [https://github.com/abhilipsasabat/ApplyTrack](https://github.com/abhilipsasabat/ApplyTrack)
+- **Hosted demonstration:** Not deployed; the localhost URL works only on the development computer while services are running.
+- **Local demonstration:** [http://localhost:5173](http://localhost:5173)
+- **Screenshots:** available in [`client/screenshots`](client/screenshots/).
 
-- MongoDB must be available locally or via Atlas.
-- Playwright end-to-end tests are not yet included in the automated suite.
-- Profile editing is display-only in the current implementation.
-- Interview and dashboard APIs require a running database-backed server.
+The source repository is public. A hosted demo is a separate deployment and is not available yet.
 
-## AI-Assisted Development with Code0
+## Current limitations and next steps
 
-No Code0 development activity is claimed unless it was directly evidenced in the development session.
-
-Suggested evidence record for each activity:
-
-| Activity | Task given to Code0 | Code0 result | Independent check | Improvement or issue found | Outcome |
-|---|---|---|---|---|---|
-| Architecture | Review MERN structure and plan phases | Record generated plan | Verify folders and data flow | Fill in actual result | Not executed automatically |
-| React components | Generate/review application UI | Record generated component advice | Build and test components | Fill in actual issue/fix | Not executed automatically |
-| Express APIs | Generate/review REST routes | Record generated implementation | Run Supertest suites | Fill in actual issue/fix | Not executed automatically |
-| Debugging | Analyze database/API failures | Record root-cause result | Reproduce and rerun tests | Fill in actual issue/fix | Not executed automatically |
-| Testing | Generate/review tests | Record test suggestions | Run Jest and Vitest | Fill in actual issue/fix | Not executed automatically |
-
-This table is intentionally not presented as evidence that Code0 completed activities. Add verified observations only after using the extension.
+- The local MongoDB Memory Server is ephemeral; configure a durable MongoDB deployment for persistent or hosted use.
+- Profile settings currently display account information; profile editing is not implemented.
+- The app has not been deployed to a public hosting provider.
+- Code0-specific development activities still need to be performed and evidenced before they can be claimed in an interview.
